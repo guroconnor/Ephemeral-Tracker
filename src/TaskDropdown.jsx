@@ -20,18 +20,42 @@ function DropDownMenu()
 
 
 	const [unlistedCheckBoxArr, setUnlistedCheckBox] = React.useState([]);
+	
+	const[dummyArr,setDummyNum] = React.useState(0);
 
+	
+	
+	let dumbVal = React.useRef(0);
 
+	const taskId = React.useRef(0);
 
-    function HandleClick()
+    function CreateNewUnorderedTask()
     {
-        setUnlistedCheckBox(unlistedCheckBoxArr.concat(<Todo key = {unlistedCheckBoxArr.length} /> ));
+        /* setUnlistedCheckBox(prev => [...prev, { id: taskId.current++} ] ); /* ...prev is previous state next argument is addition to that state so sort of of orgininal array + new element = new array.  Id can be anything just a keyword to later use in the jsx below */
 
+		 const placeHolderIdArray = unlistedCheckBoxArr;
+		
+		placeHolderIdArray.push(taskId.current++);
 
+		setUnlistedCheckBox(placeHolderIdArray);
+
+		console.log(taskId); 
+
+		setDummyNum(dumbVal.current += 1);
+
+		
     }
 
 
+	let listItems = unlistedCheckBoxArr.map(id => <Todo key = {id}></Todo>);
+
+
     return (
+
+
+			
+
+	
 
             <form className="dropDownContainer">
 
@@ -48,8 +72,8 @@ function DropDownMenu()
 
 
 
-					<DropdownMenu.Item className="DropdownMenuItem" onClick = {HandleClick}>
-						New Unordered Task <div className="RightSlot">⌘+T</div>
+					<DropdownMenu.Item className="DropdownMenuItem" onClick = {CreateNewUnorderedTask}>
+						New Unordered Task <div className="RightSlot">⌘+T</div>	
 					</DropdownMenu.Item>  
 
 
@@ -124,8 +148,10 @@ function DropDownMenu()
 			</DropdownMenu.Portal>
 		</DropdownMenu.Root>
 
+		<div> {listItems} </div>
 
-        {unlistedCheckBoxArr}
+
+		
 
       </form>
 

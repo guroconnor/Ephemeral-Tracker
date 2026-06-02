@@ -3,31 +3,45 @@ import { CheckIcon } from "@radix-ui/react-icons";
 import "./index.css"
 
 import { useState } from 'react';
+import {useEffect} from 'react' ;
 
 
 
 
+/* IDEA: set goals and have progress bar for numerical ones */
 
 
-
-function CheckBox()
+function Todo()
 {
     /* when checkbox is added to the array it is by default checked?
     /* issue to note: the first component of this type that is added has a very large click area */
 
-    const[isChecked,setCheck] = useState(false);  /* later need to set default value dependant on previous info */
+    const[isChecked,setCheck] = useState(true);  /* later need to set default value dependant on previous info */
 
+
+    const[taskName,setTaskName] = useState(" ");
 
     
     function HandleSubmit() {
 
-        if(isChecked) {
-            setCheck(false)
-        }
+        setCheck(!isChecked);
 
-        else
-            setCheck(true)
+        console.log(isChecked);
     }
+
+    
+    
+
+    useEffect(() => {
+        setTaskName(prompt("Task Name:"));
+
+        
+        
+   
+  }, []); 
+
+
+
 
     return(
 
@@ -36,14 +50,14 @@ function CheckBox()
     <div className = "todoBox">
 
         <div style={{ display: "flex", alignItems: "center" }}>
-        <Checkbox.Root className="CheckboxRoot" defaultChecked id="c1"
+        <Checkbox.Root className="CheckboxRoot" 
         onCheckedChange={HandleSubmit} >
 		    <Checkbox.Indicator className="CheckboxIndicator">
 			    <CheckIcon />
 		    </Checkbox.Indicator>
 		</Checkbox.Root>
 		<label className="Label" htmlFor="c1">
-        lots of words yuh yuh yuh words and such
+        {taskName}
 		</label>
         </div>
 
@@ -57,4 +71,4 @@ function CheckBox()
 
 }
 
-export default CheckBox
+export default Todo

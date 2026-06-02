@@ -1,4 +1,8 @@
 
+/* need to make multiple css files for different components this will get too complicated too quickly if I keep doing this */
+
+
+
 body {
   background-color: rgba(4, 0, 8, 0.938);
 }
@@ -232,6 +236,35 @@ button {
 }
 
 
+
+
+
+
+
+
+
+
+
+
+.TaskSubsectionContainer {
+	border: 1px solid rgba(0, 0, 0, 0.617);
+  border-radius: 30px;
+  box-shadow: 5px 5px 5px rgba(137, 0, 0, 0.192);
+  padding: 20px;
+  margin: 15px;
+  text-align: center;
+  background-color: rgb(0, 0, 0);
+  
+}
+
+
+
+
+.SubsectionText {
+
+	color:rgba(255, 255, 255, 0.591);
+
+}
 
 
 
