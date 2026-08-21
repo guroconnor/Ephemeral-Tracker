@@ -1,12 +1,19 @@
 import "./index.css"
 
 
-function TaskSubsection()
-{
+function TaskSubsection() {
    
-    return
-    (
-        <div></div>
+    return (
+
+        <div className = 'TaskSubsection'>
+
+
+        <h2 className = 'SubsectionLabel'>Task Subsection</h2>
+
+
+
+        </div>
+
     )
 }
 

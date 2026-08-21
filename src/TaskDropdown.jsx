@@ -9,6 +9,7 @@ import {
 } from "@radix-ui/react-icons";
 
 import Todo from "./Todo.jsx";
+import TaskSubsection from './TaskSubsection.jsx'
 
 
 function DropDownMenu()
@@ -20,6 +21,10 @@ function DropDownMenu()
 
 
 	const [unlistedCheckBoxArr, setUnlistedCheckBox] = React.useState([]);
+
+	const [taskSubsectionArr, setTaskSubsectionArr] = React.useState([]);
+
+
 	
 	const[dummyArr,setDummyNum] = React.useState(0);
 
@@ -28,6 +33,11 @@ function DropDownMenu()
 	let dumbVal = React.useRef(0);
 
 	const taskId = React.useRef(0);
+
+	const SubsectionId = React.useRef(1);
+
+
+
 
     function CreateNewUnorderedTask()
     {
@@ -39,7 +49,7 @@ function DropDownMenu()
 
 		setUnlistedCheckBox(placeHolderIdArray);
 
-		console.log(taskId); 
+		console.log("Task ID: " + taskId); 
 
 		setDummyNum(dumbVal.current += 1);
 
@@ -47,7 +57,34 @@ function DropDownMenu()
     }
 
 
-	let listItems = unlistedCheckBoxArr.map(id => <Todo key = {id}></Todo>);
+
+
+	
+    function CreateNewTaskSubsection()
+    {
+       
+		 const placeHolderIdArray = taskSubsectionArr;
+		
+		placeHolderIdArray.push(SubsectionId.current++);
+
+		setUnlistedCheckBox(placeHolderIdArray);
+
+		console.log("Subsection ID: "+SubsectionId); 
+
+		setDummyNum(dumbVal.current += 1);
+
+		
+    }
+
+
+
+	let unlistedCheckboxList = unlistedCheckBoxArr.map(id => <Todo key = {id}></Todo>);
+
+	let taskSubsectionList = taskSubsectionArr.map(id => <TaskSubsection key = {id}></TaskSubsection>);
+
+
+
+	
 
 
     return (
@@ -81,7 +118,7 @@ function DropDownMenu()
 
 
 
-					<DropdownMenu.Item className="DropdownMenuItem">
+					<DropdownMenu.Item className="DropdownMenuItem" onClick = {CreateNewTaskSubsection}>
 						New Task Subsection <div className="RightSlot">⌘+N</div>
 					</DropdownMenu.Item>
 				
@@ -148,7 +185,10 @@ function DropDownMenu()
 			</DropdownMenu.Portal>
 		</DropdownMenu.Root>
 
-		<div> {listItems} </div>
+
+		<div>{taskSubsectionList}</div>
+
+		<div> {unlistedCheckboxList}</div>
 
 
 		

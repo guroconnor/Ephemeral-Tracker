@@ -3,7 +3,7 @@ import reactLogo from './assets/react.svg'
 import viteLogo from './assets/vite.svg'
 import heroImg from './assets/hero.png'
 import TaskDropdown from './TaskDropdown.jsx'
-import TaskSubsection from './TaskSubSection.jsx'
+import TaskSubsection from './TaskSubsection.jsx'
 
 function App() {
   const [count, setCount] = useState(0)
@@ -17,10 +17,12 @@ function App() {
 
       <div className = 'container'>
 
+      <TaskDropdown></TaskDropdown>
 
-      <TaskDropdown> </TaskDropdown>
 
-      <TaskSubsection></TaskSubsection>
+      
+
+      
     
       
       
